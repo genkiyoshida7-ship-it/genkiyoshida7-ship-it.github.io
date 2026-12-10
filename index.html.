@@ -1,26 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Genki Yoshida - Technology, leadership, education, and Python development.">
+  <meta name="description" content="Genki Yoshida's portfolio in technology, education, and leadership.">
   <title>Genki Yoshida | Technology & Leadership</title>
 
   <style>
-    :root {
-      --ink: #20283a;
-      --muted: #687386;
-      --paper: #f8f8f5;
-      --white: #ffffff;
-      --indigo: #344b78;
-      --red: #b65348;
-      --line: #e4e5e3;
-    }
-
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
@@ -28,212 +19,170 @@
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      color: #202b3c;
       line-height: 1.7;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
     .container {
-      width: min(1080px, 88%);
+      width: 90%;
+      max-width: 1050px;
       margin: auto;
     }
 
     header {
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
+      background: #17243b;
+      color: white;
+      padding: 20px 0;
     }
 
     nav {
-      min-height: 76px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
     }
 
     .logo {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 1px;
+      color: white;
+      font-size: 21px;
+      font-weight: bold;
+      text-decoration: none;
+      letter-spacing: 2px;
     }
 
-    .logo span {
-      color: var(--red);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      font-size: .9rem;
-      color: var(--muted);
+    .nav-links a {
+      color: #dce4f0;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
     }
 
     .nav-links a:hover {
-      color: var(--indigo);
+      color: #80c5d8;
     }
 
     .hero {
-      padding: 105px 0 95px;
-      background:
-        radial-gradient(circle at 90% 20%, #e9edf4 0, transparent 30%),
-        var(--paper);
+      background: #17243b;
+      color: white;
+      padding: 100px 0 110px;
     }
 
-    .eyebrow {
-      color: var(--red);
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 64px);
+      line-height: 1.15;
       margin-bottom: 20px;
     }
 
-    h1 {
-      max-width: 800px;
-      font-size: clamp(2.7rem, 7vw, 5rem);
-      line-height: 1.08;
-      letter-spacing: -2px;
-      margin-bottom: 22px;
+    .hero h1 span {
+      color: #80c5d8;
     }
 
-    h1 span {
-      color: var(--indigo);
-    }
-
-    .hero-description {
-      max-width: 680px;
-      color: var(--muted);
-      font-size: 1.12rem;
-      margin-bottom: 32px;
+    .hero p {
+      max-width: 650px;
+      color: #d3dce9;
+      font-size: 18px;
+      margin-bottom: 30px;
     }
 
     .button {
       display: inline-block;
+      background: #80c5d8;
+      color: #17243b;
       padding: 12px 22px;
-      background: var(--indigo);
-      color: white;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-
-    .button:hover {
-      background: #263958;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
     }
 
     section {
-      padding: 78px 0;
-      border-bottom: 1px solid var(--line);
+      padding: 75px 0;
     }
 
-    .section-label {
-      color: var(--red);
-      font-size: .76rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 25px;
+      color: #17243b;
     }
 
-    h2 {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      line-height: 1.2;
-      margin-bottom: 24px;
+    .about {
+      max-width: 780px;
+      font-size: 17px;
+      color: #526075;
     }
 
-    .intro {
-      max-width: 760px;
-      color: var(--muted);
-    }
-
-    .grid {
+    .cards {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      margin-top: 30px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
     }
 
     .card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 7px;
+      background: white;
       padding: 27px;
+      border-radius: 9px;
+      border: 1px solid #e1e5eb;
+      box-shadow: 0 5px 18px rgba(20, 35, 55, 0.04);
     }
 
     .card h3 {
-      color: var(--indigo);
-      font-size: 1.15rem;
-      margin-bottom: 10px;
+      color: #263f65;
+      margin-bottom: 12px;
     }
 
-    .card p, .card li {
-      color: var(--muted);
-      font-size: .96rem;
+    .card p {
+      color: #596579;
     }
 
-    .card ul {
-      padding-left: 20px;
-      margin-top: 10px;
+    .card a {
+      color: #315b80;
+      font-weight: bold;
     }
 
-    .tag {
-      display: inline-block;
-      margin: 5px 5px 0 0;
-      padding: 5px 10px;
-      border-radius: 3px;
-      background: #edf0f5;
-      color: var(--indigo);
-      font-size: .82rem;
+    .light {
+      background: #eaf0f5;
     }
 
-    .highlight {
-      border-left: 3px solid var(--red);
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
     }
 
-    .goals {
-      background: #eef0f4;
+    .skill {
+      background: white;
+      border: 1px solid #dce3eb;
+      padding: 9px 15px;
+      border-radius: 20px;
+      color: #344b67;
+      font-size: 14px;
     }
 
     footer {
-      padding: 35px 0;
-      background: var(--ink);
-      color: #e7eaf0;
+      background: #17243b;
+      color: #d3dce9;
       text-align: center;
-      font-size: .9rem;
+      padding: 35px 0;
     }
 
-    footer p + p {
-      color: #b9c1ce;
-      margin-top: 5px;
+    footer a {
+      color: #80c5d8;
     }
 
-    @media (max-width: 650px) {
-      nav {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 18px 0;
+    @media (max-width: 600px) {
+      .nav-links {
+        width: 100%;
       }
 
-      .nav-links {
-        gap: 13px;
+      .nav-links a {
+        margin: 0 12px 0 0;
       }
 
       .hero {
         padding: 75px 0;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 58px 0;
       }
     }
   </style>
@@ -244,160 +193,182 @@
   <header>
     <div class="container">
       <nav>
-        <a class="logo" href="#home">GENKI<span>.</span></a>
+        <a class="logo" href="#home">GENKI.</a>
         <div class="nav-links">
           <a href="#about">About</a>
           <a href="#education">Education</a>
-          <a href="#projects">Projects</a>
+          <a href="#technology">Technology</a>
           <a href="#experience">Experience</a>
-          <a href="#goals">Vision</a>
+          <a href="#contact">Contact</a>
         </div>
       </nav>
     </div>
   </header>
 
   <main>
+
     <section class="hero" id="home">
       <div class="container">
-        <p class="eyebrow">Technology · Leadership · Collaboration</p>
-        <h1>Genki Yoshida<br><span>Always learning. Always building.</span></h1>
-        <p class="hero-description">
-          An emerging technology professional with a background in
-          science and technology studies, coaching, education, and
-          business operations. Currently developing skills in Python,
-          software development, and cybersecurity.
+        <h1>Technology.<br><span>Leadership.</span><br>Continuous Learning.</h1>
+        <p>
+          I'm Genki Yoshida, an aspiring technology professional
+          with a background in science, education, athletics,
+          and team leadership. I'm developing my technical skills
+          with a particular interest in software and cybersecurity.
         </p>
-        <a class="button" href="#projects">Explore my work</a>
+        <a class="button" href="#about">Explore My Portfolio</a>
       </div>
     </section>
 
     <section id="about">
       <div class="container">
-        <p class="section-label">01 / Introduction</p>
-        <h2>About Me</h2>
-        <p class="intro">
-          My interests sit at the intersection of technology and people.
-          Through education, athletics, and business, I have seen how
-          technology changes the way people communicate, learn, organize,
-          and make decisions. I want to understand these systems and
-          contribute to building better ones.
+        <h2 class="section-title">About Me</h2>
+        <p class="about">
+          My background combines Science and Technology Studies
+          with practical experience in education, coaching, and
+          operations. Throughout my professional experience,
+          I've seen how technology changes the way people
+          communicate, organize, learn, and work.
+
+          <br><br>
+
+          I want to move beyond simply using technology and
+          develop the skills to help build, improve, and secure it.
+          I'm especially interested in the relationship between
+          technology, collaboration, and international communities.
         </p>
       </div>
     </section>
 
-    <section id="education">
+    <section class="light" id="education">
       <div class="container">
-        <p class="section-label">02 / Academic Background</p>
-        <h2>Education</h2>
-        <div class="grid">
-          <article class="card">
+        <h2 class="section-title">Education</h2>
+
+        <div class="cards">
+          <div class="card">
             <h3>University of California, Davis</h3>
-            <p>Bachelor of Science in Science and Technology Studies</p>
-            <p>Minor in Coaching</p>
-          </article>
-          <article class="card">
+            <p>
+              Bachelor of Science in Science and Technology Studies.
+              Minor in Coaching.
+            </p>
+          </div>
+
+          <div class="card">
             <h3>California State University, Northridge</h3>
-            <p>Dual Teaching Credential Program coursework</p>
-            <p>Physical Education and Social Studies</p>
-          </article>
+            <p>
+              Graduate teaching credential coursework in
+              Physical Education and Social Studies.
+              Currently taking a break from the program.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="projects">
+    <section id="technology">
       <div class="container">
-        <p class="section-label">03 / Technical Development</p>
-        <h2>Projects & Learning</h2>
-        <div class="grid">
-          <article class="card highlight">
+        <h2 class="section-title">Technology & Projects</h2>
+
+        <div class="cards">
+          <div class="card">
             <h3>HENNGE Coding Challenge</h3>
             <p>
-              Successfully completed all three missions of the HENNGE
-              coding challenge as part of my development toward a career
-              in technology.
+              Successfully completed all three missions of
+              the HENNGE coding challenge. Developed practical
+              programming experience and explored concepts
+              related to secure authentication.
             </p>
-            <ul>
-              <li>Python programming and problem-solving</li>
-              <li>Recursive functions and data processing</li>
-              <li>Authentication concepts</li>
-              <li>GitHub-based code submission</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Current Technical Interests</h3>
+          </div>
+
+          <div class="card">
+            <h3>Python Development</h3>
             <p>
-              Continuing to build foundational knowledge and practical
-              skills in:
+              Building foundational programming skills through
+              Python exercises, problem-solving, functions,
+              data processing, and practical coding projects.
             </p>
-            <div>
-              <span class="tag">Python</span>
-              <span class="tag">Git & GitHub</span>
-              <span class="tag">Cybersecurity</span>
-              <span class="tag">Cloud Technology</span>
-              <span class="tag">Software Development</span>
-            </div>
-          </article>
+          </div>
+
+          <div class="card">
+            <h3>Technology & Society</h3>
+            <p>
+              Interested in how digital systems influence
+              education, sports, business operations, and
+              international collaboration.
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 35px;">Technical Skills</h3>
+
+        <div class="skills">
+          <span class="skill">Python</span>
+          <span class="skill">HTML</span>
+          <span class="skill">GitHub</span>
+          <span class="skill">Problem Solving</span>
+          <span class="skill">Programming Fundamentals</span>
+          <span class="skill">Secure Authentication Concepts</span>
         </div>
       </div>
     </section>
 
-    <section id="experience">
+    <section class="light" id="experience">
       <div class="container">
-        <p class="section-label">04 / Leadership & Experience</p>
-        <h2>Working With People</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Athletics & Coaching</h3>
-            <p>
-              Experience coaching student-athletes, including football
-              wide receivers and defensive backs. Focused on preparation,
-              communication, teamwork, and development.
-            </p>
-          </article>
-          <article class="card">
+        <h2 class="section-title">Leadership & Experience</h2>
+
+        <div class="cards">
+          <div class="card">
             <h3>Youth Education</h3>
             <p>
-              Experience supporting young people through educational
-              programming, physical activity, student engagement, and
-              positive learning environments.
+              Experience supporting students from pre-K through
+              middle school through physical education,
+              outdoor activities, and after-school programs.
             </p>
-          </article>
-          <article class="card">
-            <h3>Business Operations</h3>
+          </div>
+
+          <div class="card">
+            <h3>Athletics & Coaching</h3>
             <p>
-              Experience in customer service and business environments,
-              with exposure to digital media, communication, and
-              day-to-day operations.
+              Experience coaching and supporting athletic
+              development, teamwork, communication, and
+              individual skill development.
             </p>
-          </article>
-          <article class="card">
-            <h3>Transferable Skills</h3>
+          </div>
+
+          <div class="card">
+            <h3>Operations & Teamwork</h3>
             <p>
-              Communication, adaptability, instructional planning,
-              collaboration, organization, and leadership.
+              Experience in university operations, hospitality,
+              and customer service. Developed adaptability,
+              organization, and collaborative work habits.
             </p>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="goals" id="goals">
+    <section id="contact">
       <div class="container">
-        <p class="section-label">05 / Looking Ahead</p>
-        <h2>A Global Perspective</h2>
-        <p class="intro">
-          My long-term goal is to combine technical expertise with
-          leadership and project development. I am especially interested
-          in the connections between technology, education, sports,
-          and community development.
+        <h2 class="section-title">Contact</h2>
+        <p class="about">
+          I'm interested in connecting with people working
+          across technology, education, cybersecurity,
+          and international collaboration.
         </p>
-        <p class="intro" style="margin-top: 16px;">
-          I hope to contribute to projects that encourage collaboration
-          between Japan and the United States and create meaningful
-          opportunities for people and communities.
+        <p style="margin-top: 20px;">
+          <a href="mailto:genki.yoshida7@gmail.com">
+            genki.yoshida7@gmail.com
+          </a>
+        </p>
+        <p style="margin-top: 12px;">
+          <a href="https://github.com/genkiyoshida7-ship-it"
+             target="_blank" rel="noopener noreferrer">
+            Visit my GitHub profile
+          </a>
         </p>
       </div>
     </section>
+
   </main>
 
   <footer>
